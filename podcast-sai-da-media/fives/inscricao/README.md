@@ -4,9 +4,15 @@ Página de inscrição para a gravação presencial do *Sai da Média* em Orland
 (29/01/2027, das 10h às 12h). A divulgação sai nos episódios de 24/12 e 31/12;
 a data de encerramento das inscrições ainda vai ser definida.
 
-O banner entra inteiro no topo, como um frame do episódio. Data e local aparecem
-numa tarja no estilo dos GCs do YouTube do podcast. O formulário fica num popup
-(`<dialog>`), que abre pelo botão do topo ou pelo botão fixo do celular.
+O banner (Paty à esquerda, Geronimo à direita) é o fundo do topo, e todo o
+conteúdo fica centralizado no espaço escuro entre os dois. No desktop o título
+é mais largo (na altura das cabeças) e o resto mais estreito (na altura dos
+microfones). No tablet a mesma foto fica em cima, com o logo entre os dois, e
+o texto vem centralizado embaixo. No celular entra uma foto em pé
+(`banner-celular.webp`) de fundo, e o conteúdo, alinhado à esquerda, começa
+abaixo das pessoas. Data e local aparecem numa tarja no
+estilo dos GCs do YouTube do podcast. O formulário fica num popup (`<dialog>`),
+que abre pelo botão do topo ou pelo botão fixo do celular.
 
 ```
 inscricao/
@@ -14,12 +20,17 @@ inscricao/
 ├── styles.css        fonte do CSS das duas páginas
 ├── app.js            popup, validação, envio para os webhooks e redirect
 ├── obrigado/         "Inscrição recebida!" (usa ../assets/)
-├── assets/           Montserrat, logo, banner (3 tamanhos), favicon
+├── assets/           Montserrat, logo, banner (960/1280/1672 + celular), favicon
 └── .htaccess         compressão e cache (vale também para obrigado/)
 ```
 
 **Link direto para o formulário:** `…/inscricao/#inscrever` já abre o popup
 (bom para a bio e para os stories). UTMs vão antes do `#`: `…/inscricao/?utm_source=ig#inscrever`.
+
+**Banner do celular:** `banner-celular.webp` (941x1672) é uma foto própria,
+em pé. A tarja começa a 84% da largura da tela (o `padding-top` do `.fs-hero`
+no bloco do celular), na frente dos pés dos microfones e abaixo das pessoas. Trocou essa foto?
+Confira se as pessoas continuam acabando na mesma altura.
 
 ## Webhook
 

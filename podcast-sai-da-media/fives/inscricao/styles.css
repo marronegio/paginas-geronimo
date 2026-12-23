@@ -3,8 +3,10 @@
    Fonte deste CSS. O index.html e o obrigado/index.html levam uma cópia
    minificada dentro do <style>: depois de editar aqui, regere (ver README.md).
 
-   Ideia: o banner é um frame do episódio. Os dados do evento entram como
-   a tarja de vídeo (lower third) que o podcast usa no YouTube.
+   Ideia: o banner (Paty à esquerda, Geronimo à direita) é o fundo do topo,
+   e todo o conteúdo fica centralizado no espaço escuro entre os dois.
+   Os dados do evento entram como a tarja de vídeo (lower third) que o
+   podcast usa no YouTube.
    ========================================================================= */
 
 @font-face {
@@ -30,7 +32,7 @@
 }
 
 :root {
-  --estudio: #141414;      /* o preto do próprio banner */
+  --estudio: #0E0E0F;      /* o preto do próprio banner (meio da foto) */
   --ambar: #FDAB01;        /* cor da marca */
   --ambar-claro: #FFBE3A;
   --papel: #F4F0EA;        /* texto e a tarja */
@@ -100,33 +102,38 @@ legend { padding: 0; }
 .fs-btn:focus-visible { outline: 2px solid var(--papel); outline-offset: 3px; }
 .fs-btn:disabled { cursor: progress; opacity: .75; transform: none; }
 
-/* ----- topo (celular: foto em cima, tarja sobre a borda dela, texto embaixo) ----- */
+/* ----- topo (tablet: foto larga em cima com o logo entre os dois, tarja
+   sobre a borda dela, texto centralizado embaixo; o celular e o desktop
+   mudam isso mais abaixo) ----- */
 
 .fs-hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 2.75rem auto auto;
+  text-align: center;
 }
 
 .fs-hero__photo {
   position: relative;
+  z-index: -1;
   grid-column: 1;
   grid-row: 1 / 3;
-  aspect-ratio: 4 / 5;
-  max-height: 78svh;
+  aspect-ratio: 1672 / 941;
   overflow: hidden;
 }
 .fs-hero__photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 15%;
+  object-position: 50% 50%;
 }
 .fs-hero__photo::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(20, 20, 20, .8) 0, rgba(20, 20, 20, 0) 24%, rgba(20, 20, 20, 0) 58%, var(--estudio) 100%);
+  background: linear-gradient(180deg, rgba(14, 14, 15, .45) 0, rgba(14, 14, 15, 0) 20%, rgba(14, 14, 15, 0) 56%, var(--estudio) 100%);
 }
 
 .fs-logo {
@@ -135,9 +142,9 @@ legend { padding: 0; }
   grid-column: 1;
   grid-row: 1;
   align-self: start;
-  justify-self: start;
-  width: 8.25rem;
-  margin: 1.25rem var(--px) 0;
+  justify-self: center;
+  width: 7.5rem;
+  margin-top: 1rem;
 }
 
 .fs-hero__copy {
@@ -157,10 +164,11 @@ legend { padding: 0; }
 
 .fs-lead {
   max-width: 34rem;
-  margin-top: 1.125rem;
+  margin: 1.125rem auto 0;
   font-size: 1.0625rem;
   line-height: 1.55;
   color: var(--giz);
+  text-wrap: balance;
 }
 .fs-lead strong { color: var(--papel); font-weight: 800; }
 
@@ -168,10 +176,11 @@ legend { padding: 0; }
 
 .fs-warn {
   max-width: 31rem;
-  margin-top: 1rem;
+  margin: 1rem auto 0;
   font-size: .875rem;
   line-height: 1.55;
   color: var(--giz);
+  text-wrap: balance;
 }
 .fs-warn strong { color: var(--ambar); font-weight: 800; }
 
@@ -185,13 +194,14 @@ legend { padding: 0; }
   align-self: start;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   margin: 0 var(--px);
   filter: drop-shadow(0 18px 28px rgba(0, 0, 0, .55));
 }
 .fs-gc__tab {
   display: flex;
   align-items: baseline;
+  justify-content: center;
   flex-wrap: wrap;
   gap: .125rem .625rem;
   padding: .5rem .875rem;
@@ -211,7 +221,7 @@ legend { padding: 0; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   width: 100%;
-  border-radius: 0 .25rem .25rem .25rem;
+  border-radius: .25rem;
   background: var(--papel);
   color: var(--estudio);
 }
@@ -241,12 +251,14 @@ legend { padding: 0; }
 
 /* ----- rodapé ----- */
 
-.fs-foot { padding: 3rem var(--px) 7.5rem; }
+.fs-foot { padding: 3rem var(--px) 7.5rem; text-align: center; }
 .fs-foot p {
   max-width: 42rem;
+  margin-inline: auto;
   font-size: .8125rem;
   line-height: 1.65;
   color: var(--cinza);
+  text-wrap: pretty;
 }
 
 /* ----- obrigado ----- */
@@ -262,6 +274,54 @@ legend { padding: 0; }
 
 .fs-nowrap { white-space: nowrap; }
 
+/* ----- celular: banner em pé (banner-celular.webp, 941x1672) de fundo, e
+   o conteúdo, alinhado à esquerda, começa abaixo das pessoas ----- */
+
+@media (max-width: 599px) {
+  .fs-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    /* a tarja começa na altura dos pés dos microfones (~47% da altura da
+       foto, que é 1,78x a largura: 47% x 1,78 = ~84% da largura), na frente
+       deles mas abaixo das pessoas */
+    padding: 84% var(--px) 0;
+    text-align: left;
+  }
+  .fs-hero__photo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 941 / 1672;
+  }
+  .fs-hero__photo img {
+    -webkit-mask-image: linear-gradient(180deg, #000 85%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 85%, transparent 100%);
+  }
+  .fs-hero__photo::after { content: none; }
+  .fs-logo { width: 7.5rem; margin: 1.75rem 0 0; }
+
+  /* os itens do texto viram itens do topo: tarja, logo, título, texto,
+     botão, aviso */
+  .fs-hero__copy { display: contents; }
+  .fs-title { margin-top: 1.375rem; }
+  .fs-lead, .fs-warn { margin-inline: 0; text-wrap: pretty; }
+  .fs-gc {
+    order: -1;
+    align-self: stretch;
+    align-items: flex-start;
+    margin: 0;
+  }
+  .fs-gc__tab { justify-content: flex-start; }
+  .fs-gc__info { border-radius: 0 .25rem .25rem .25rem; }
+  .fs-hero__copy .fs-btn { margin-top: 1.75rem; }
+
+  .fs-foot { text-align: left; }
+  .fs-foot p { margin-inline: 0; }
+  .fs-page--done .fs-hero { padding-bottom: 4rem; }
+}
+
 /* ----- CTA fixo do celular ----- */
 
 .fs-sticky {
@@ -272,7 +332,7 @@ legend { padding: 0; }
   z-index: 20;
   padding: .75rem var(--px) calc(.75rem + env(safe-area-inset-bottom));
   border-top: 1px solid rgba(255, 255, 255, .07);
-  background: rgba(20, 20, 20, .9);
+  background: rgba(14, 14, 15, .9);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   transform: translateY(110%);
@@ -513,17 +573,15 @@ textarea.fs-input { min-height: 8rem; resize: vertical; line-height: 1.5; }
 }
 @keyframes fs-up { from { transform: translateY(2rem); opacity: 0; } }
 
-/* ----- tablet: foto mais larga ----- */
+/* ----- tablet: o banner inteiro em cima, logo no meio dos dois ----- */
 
 @media (min-width: 600px) {
   :root { --px: 2.5rem; }
-  .fs-hero__photo { aspect-ratio: 16 / 10; }
-  .fs-hero__photo img { object-position: 88% 25%; }
   .fs-logo { width: 10rem; margin-top: 1.75rem; }
-  .fs-hero__copy { max-width: 44rem; }
+  .fs-hero__copy { width: 100%; max-width: 44rem; justify-self: center; }
   .fs-lead { font-size: 1.1875rem; }
   .fs-hero__copy .fs-btn { width: auto; }
-  .fs-gc { flex-direction: row; align-items: stretch; }
+  .fs-gc { flex-direction: row; align-items: stretch; justify-self: center; }
   .fs-gc__tab { flex-direction: column; justify-content: center; gap: .25rem; padding: .875rem 1.25rem; border-radius: .25rem 0 0 .25rem; }
   .fs-gc__info { width: auto; border-radius: 0 .25rem .25rem 0; }
   .fs-gc__cell { padding: .875rem 1.25rem; }
@@ -531,7 +589,8 @@ textarea.fs-input { min-height: 8rem; resize: vertical; line-height: 1.5; }
   .fs-gc__big { font-size: 1.375rem; }
 }
 
-/* ----- desktop: o banner inteiro, texto no lado escuro ----- */
+/* ----- desktop: o banner é o fundo do topo e tudo fica na coluna escura
+   entre a Paty e o Geronimo ----- */
 
 @media (min-width: 1080px) {
   :root { --px: clamp(3rem, 5.5vw, 7rem); }
@@ -539,48 +598,50 @@ textarea.fs-input { min-height: 8rem; resize: vertical; line-height: 1.5; }
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    min-height: min(56.25vw, 100svh);
-    padding: 2rem var(--px) 2.5rem;
+    align-items: center;
+    min-height: min(100svh, 56.25vw);
+    padding: 2rem var(--px) 2.25rem;
   }
+  /* a foto sempre na largura toda (ninguém é cortado nas laterais); se a
+     tela for mais baixa que a foto, o que sobra é o corpo, embaixo */
   .fs-hero__photo {
     position: absolute;
     inset: 0;
-    z-index: 0;
     aspect-ratio: auto;
-    max-height: none;
   }
-  .fs-hero__photo img { object-position: 100% 20%; }
+  .fs-hero__photo img {
+    height: auto;
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  }
   .fs-hero__photo::after {
     background:
-      linear-gradient(90deg, rgba(20, 20, 20, .92) 0, rgba(20, 20, 20, .7) 28%, rgba(20, 20, 20, 0) 50%),
-      linear-gradient(180deg, rgba(20, 20, 20, .35) 0, rgba(20, 20, 20, 0) 18%, rgba(20, 20, 20, 0) 62%, var(--estudio) 100%);
+      radial-gradient(ellipse 24% 40% at 50% 46%, rgba(14, 14, 15, .65), rgba(14, 14, 15, 0)),
+      linear-gradient(180deg, rgba(14, 14, 15, 0) 78%, var(--estudio) 100%);
   }
-  .fs-logo { width: clamp(8.5rem, min(12vw, 20svh), 13rem); margin: 0; }
+  .fs-logo { align-self: center; width: clamp(8.5rem, 10vw, 11.5rem); margin: 0; }
+  /* O bloco de texto tem o formato do vão entre os dois: o título é largo
+     na altura das cabeças (~55% da foto livre), e o resto fica estreito
+     na altura dos microfones (~35% livre). */
   .fs-hero__copy {
     position: relative;
     z-index: 1;
-    max-width: 46vw;
+    width: 46vw;
+    max-width: 50rem;
     margin: auto 0;
-    padding: 1.25rem 0 1.75rem;
+    padding: 1.5rem 0 2.25rem;
   }
-  .fs-title { font-size: clamp(2.75rem, min(4.2vw, 7.6svh), 5.5rem); }
-  .fs-lead { max-width: min(44vw, 38rem); font-size: clamp(1.0625rem, .45rem + .8vw, 1.3125rem); }
+  .fs-title { font-size: min(4.3vw, 5rem); }
+  .fs-lead { max-width: min(33vw, 36rem); font-size: clamp(1.0625rem, .45rem + .8vw, 1.3125rem); }
   .fs-hero__copy .fs-btn { margin-top: 1.5rem; }
-  .fs-warn { max-width: 36rem; margin-top: .875rem; }
-  .fs-gc { margin: 0; }
-  .fs-gc__tab { padding: 1rem 1.5rem; }
-  .fs-gc__cell { min-width: 12rem; padding: 1rem 1.5rem; }
-  .fs-gc__name { font-size: 1.25rem; }
-  .fs-gc__big { font-size: 1.5rem; }
+  .fs-warn { max-width: min(31vw, 32rem); margin-top: .875rem; }
+  .fs-gc { align-self: center; margin: 0; }
+  .fs-gc__tab { padding: .875rem 1.375rem; }
+  .fs-gc__cell { padding: .875rem 1.375rem; }
+  .fs-gc__name { font-size: 1.1875rem; }
+  .fs-gc__big { font-size: 1.4375rem; }
   .fs-foot { padding: 2.5rem var(--px) 3.5rem; }
   .fs-sticky { display: none; }
-}
-
-/* telas largas: a tarja vai para o canto de baixo da foto, como GC sobre quem fala */
-@media (min-width: 1280px) {
-  .fs-gc { position: absolute; right: var(--px); bottom: clamp(2rem, 6svh, 3.5rem); }
-  .fs-hero { padding-bottom: 2rem; }
   .fs-page--done .fs-hero__copy { padding-bottom: 3rem; }
 }
 
